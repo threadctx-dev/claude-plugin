@@ -17,7 +17,7 @@ threadctx · context B (81/100) · 2,140 tokens/session, 600 duplicated → /con
 - **Team memory in git.** Team notes live in `.threadctx/memory.json`, reviewed in pull requests. `npx threadctx memory check --team` fails CI when they drift.
 - **Context checks.** `/memory-review`, `/context-check`, `/context-explain`, `/context-fix`: grade CLAUDE.md, AGENTS.md, Cursor, Copilot and Gemini instructions, and see the tokens they cost every session.
 
-Runs locally through `npx threadctx@0.6.4`. No account, nothing uploaded.
+Runs locally through `npx threadctx@0.6.5`. No account, nothing uploaded.
 
 Turn the opening line off: `sessionStart: { announce: false }` in `.threadctx/config.yaml`, or `THREADCTX_ANNOUNCE=0`.
 
