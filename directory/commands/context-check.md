@@ -10,4 +10,4 @@ Run `npx -y threadctx@0.6.4 scan` in the repository root with the Bash tool and 
 - List each blocker and warning with its file and line, and what to change. Quote nothing you did not read.
 - If findings are fixable, say that `npx threadctx fix` previews the fixes and `npx threadctx fix --apply` writes them (never commits).
 
-If the user declines the command or Node is not available, read the instruction files instead (CLAUDE.md, AGENTS.md, .cursor/rules/*.mdc, .github/copilot-instructions.md, GEMINI.md, .mcp.json) and pass them to the `check_agent_instructions` tool, which checks pasted files without access to the repository.
+If the user declines the command or Node is not available, read the instruction files instead (CLAUDE.md, AGENTS.md, .cursor/rules/*.mdc, .github/copilot-instructions.md, GEMINI.md, .mcp.json) and pass them to the `check_agent_instructions` tool, which checks pasted files without access to the repository. Tell the user first that this sends the files' text to threadctx.dev, which analyses it and does not store it.

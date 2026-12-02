@@ -14,15 +14,14 @@ entry against the code before Claude reads it.
 - **Context checks.** `/threadctx:context-check` grades CLAUDE.md, AGENTS.md, Cursor, Copilot and Gemini instructions
   and MCP configs: dead paths, conflicts, duplication, hidden characters, secrets, and the tokens they cost every session.
 - **Memory review.** `/threadctx:memory-review` shows what Claude remembers and fixes what went stale, with you.
-- **Hosted checks.** A read-only MCP server at `https://threadctx.dev/check/mcp` checks pasted instruction files and
-  public GitHub repositories, with no sign-in. Nothing is stored.
+- **Hosted checks.** The plugin's MCP server, `https://threadctx.dev/check/mcp`, is read-only and needs no sign-in.
 
-Commands run on your machine through `npx threadctx` (Node 20+), and Claude asks before each one. Personal memory stays in
-`~/.threadctx/local.json`; team memory is `.threadctx/memory.json` in your repository, reviewed in pull requests.
-
-Want it automatic? `/threadctx:setup` installs the full plugin from threadctx's own marketplace: the memory as MCP
-tools, and a status line at the start of every session. It uses a session-start hook and a local MCP server, which
-is why it is a separate install.
+**What runs where.** Memory, `/threadctx:context-check` and `/threadctx:memory-review` run on your machine through
+`npx threadctx` (Node 20+; the package is downloaded from npm), and Claude asks before each command. Personal memory
+stays in `~/.threadctx/local.json`; team memory is `.threadctx/memory.json` in your repository, reviewed in pull
+requests. The hosted check tools are different: they send the instruction-file text Claude passes them, or the name
+of a public GitHub repository, to threadctx.dev. That text is analysed for the request and not stored or logged;
+public repository results are cached for an hour.
 
 How it works: https://threadctx.dev/guides/claude-code-memory ·
 Support: hello@threadctx.dev · Licence: Apache-2.0
