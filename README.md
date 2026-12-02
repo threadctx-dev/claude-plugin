@@ -9,7 +9,7 @@ npx threadctx setup
 Open a new session. Claude's first reply starts with one line:
 
 ```text
-threadctx · context B (81/100) · ≈2,140 tokens loaded every session, ≈600 duplicated · memory 3/3 served
+threadctx · context B (81/100) · 2,140 tokens/session, 600 duplicated → /context-check · 3 memories in use
 ```
 
 - **Memory between sessions.** Claude saves fixes, decisions and gotchas per repository (`memory_write`) and recalls only the relevant ones before similar work (`memory_query`). Unlike notes in CLAUDE.md, they cost no tokens until they are needed.
@@ -17,7 +17,7 @@ threadctx · context B (81/100) · ≈2,140 tokens loaded every session, ≈600 
 - **Team memory in git.** Team notes live in `.threadctx/memory.json`, reviewed in pull requests. `npx threadctx memory check --team` fails CI when they drift.
 - **Context checks.** `/memory-review`, `/context-check`, `/context-explain`, `/context-fix`: grade CLAUDE.md, AGENTS.md, Cursor, Copilot and Gemini instructions, and see the tokens they cost every session.
 
-Runs locally through `npx threadctx@0.6.2`. No account, nothing uploaded.
+Runs locally through `npx threadctx@0.6.3`. No account, nothing uploaded.
 
 Turn the opening line off: `sessionStart: { announce: false }` in `.threadctx/config.yaml`, or `THREADCTX_ANNOUNCE=0`.
 
