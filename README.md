@@ -1,14 +1,27 @@
 # threadctx for Claude Code
 
-Checked memory and context checks for coding agents.
+**Claude Code that remembers, and knows what changed.**
 
-- **Checked memory.** Claude remembers fixes, decisions and gotchas per repository (`memory_query`, `memory_write`, `memory_review`). Every entry is checked against the code before Claude sees it: entries that name files or scripts that no longer exist, or contradict your instructions or lockfile, are flagged; secrets and unsafe instructions are refused and withheld. Team memory lives in `.threadctx/memory.json` and is reviewed in pull requests.
-- **Session start.** Each session opens with your context grade, the tokens your instruction files cost every session and how many are duplicated, and memory health.
-- **Context checks.** `/context-check`, `/context-explain`, `/context-fix` and `/memory-review`; grades AGENTS.md, CLAUDE.md, Cursor, Copilot and Gemini context.
+```bash
+npx threadctx setup
+```
 
-Runs locally through `npx threadctx@0.6.1`. Nothing is uploaded.
+Open a new session. Claude's first reply starts with one line:
 
-Install:
+```text
+threadctx · context B (81/100) · ≈2,140 tokens loaded every session, ≈600 duplicated · memory 3/3 served
+```
+
+- **Memory between sessions.** Claude saves fixes, decisions and gotchas per repository (`memory_write`) and recalls only the relevant ones before similar work (`memory_query`). Unlike notes in CLAUDE.md, they cost no tokens until they are needed.
+- **Checked before use.** Notes that name files or scripts that no longer exist, or contradict your instructions or lockfile, are flagged. Secrets and download-and-run instructions are refused and withheld. Old notes are flagged for review; expired and superseded ones are hidden.
+- **Team memory in git.** Team notes live in `.threadctx/memory.json`, reviewed in pull requests. `npx threadctx memory check --team` fails CI when they drift.
+- **Context checks.** `/memory-review`, `/context-check`, `/context-explain`, `/context-fix`: grade CLAUDE.md, AGENTS.md, Cursor, Copilot and Gemini instructions, and see the tokens they cost every session.
+
+Runs locally through `npx threadctx@0.6.2`. No account, nothing uploaded.
+
+Turn the opening line off: `sessionStart: { announce: false }` in `.threadctx/config.yaml`, or `THREADCTX_ANNOUNCE=0`.
+
+Install by hand instead of `npx threadctx setup`:
 
 ```bash
 claude plugin marketplace add threadctx-dev/claude-plugin
@@ -24,4 +37,4 @@ Or inside Claude Code:
 
 If you used `threadctx-mcp` before, remove that MCP server after installing: both use `~/.threadctx/local.json`, and your notes carry over.
 
-Docs: https://threadctx.dev · Privacy: https://threadctx.dev/privacy · Licence: Apache-2.0
+How it works: https://threadctx.dev/guides/claude-code-memory · Privacy: https://threadctx.dev/privacy · Licence: Apache-2.0
