@@ -1,27 +1,27 @@
 # threadctx for Claude Code
 
-Check what your coding agents are told, from inside Claude Code.
+Checked memory and context checks for coding agents.
+
+- **Checked memory.** Claude remembers fixes, decisions and gotchas per repository (`memory_query`, `memory_write`, `memory_review`). Every entry is checked against the code before Claude sees it: entries that name files or scripts that no longer exist, or contradict your instructions or lockfile, are flagged; secrets and unsafe instructions are refused and withheld. Team memory lives in `.threadctx/memory.json` and is reviewed in pull requests.
+- **Session start.** Each session opens with your context grade, the tokens your instruction files cost every session and how many are duplicated, and memory health.
+- **Context checks.** `/context-check`, `/context-explain`, `/context-fix` and `/memory-review`; grades AGENTS.md, CLAUDE.md, Cursor, Copilot and Gemini context.
+
+Runs locally through `npx threadctx@0.6.0`. Nothing is uploaded.
+
+Install:
+
+```bash
+claude plugin marketplace add threadctx-dev/claude-plugin
+claude plugin install threadctx@threadctx
+```
+
+Or inside Claude Code:
 
 ```
 /plugin marketplace add threadctx-dev/claude-plugin
 /plugin install threadctx@threadctx
 ```
 
-## What you get
+If you used `threadctx-mcp` before, remove that MCP server after installing: both use `~/.threadctx/local.json`, and your notes carry over.
 
-- **`/context-check`**: grade this repository's AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions,
-  GEMINI.md and MCP configs, and list dead paths, undefined scripts, duplicated or conflicting instructions,
-  hidden characters, secrets and unpinned MCP servers.
-- **`/context-explain <file>`**: which instruction files Claude Code, Cursor, Copilot and Gemini each load for
-  a file, in order, with token estimates.
-- **`/context-fix`**: apply the safe, mechanical fixes and show the diff. Never commits.
-- **A skill** that reminds Claude to check context files after editing them and to keep them minimal.
-- **A read-only MCP server** (`check_context`, `get_effective_context`, `explain_rule`) so Claude can check its
-  own instructions. It never writes files and makes no network calls.
-
-The MCP server runs `npx -y threadctx@0.6.0 mcp`, pinned to an exact version.
-
-Same engine on the command line: `npx threadctx scan` ([npm](https://www.npmjs.com/package/threadctx)),
-and on pull requests: [threadctx-dev/action](https://github.com/threadctx-dev/action).
-
-Licence: Apache-2.0.
+Docs: https://threadctx.dev · Privacy: https://threadctx.dev/privacy · Licence: Apache-2.0
