@@ -6,7 +6,7 @@ Checked memory and context checks for coding agents.
 - **Session start.** Each session opens with your context grade, the tokens your instruction files cost every session and how many are duplicated, and memory health.
 - **Context checks.** `/context-check`, `/context-explain`, `/context-fix` and `/memory-review`; grades AGENTS.md, CLAUDE.md, Cursor, Copilot and Gemini context.
 
-Runs locally through `npx threadctx@0.6.0`. Nothing is uploaded.
+Runs locally through `npx threadctx@0.6.1`. Nothing is uploaded.
 
 Install:
 
